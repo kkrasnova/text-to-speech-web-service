@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>API документація — Текст → Голос</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="nav">
+        <div class="nav-left">
+          <div class="nav-logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                  <stop offset="50%" style="stop-color:#6366f1;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <rect x="16" y="8" width="8" height="12" rx="4" fill="url(#logoGradient)" opacity="0.9"/>
+              <rect x="18" y="20" width="4" height="6" fill="url(#logoGradient)" opacity="0.9"/>
+              <path d="M8 18 Q10 16, 12 18 T16 18" stroke="url(#logoGradient)" stroke-width="2" fill="none" opacity="0.7"/>
+              <path d="M24 18 Q26 16, 28 18 T32 18" stroke="url(#logoGradient)" stroke-width="2" fill="none" opacity="0.7"/>
+              <path d="M6 20 Q8 18, 10 20 T14 20" stroke="url(#logoGradient)" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <path d="M26 20 Q28 18, 30 20 T34 20" stroke="url(#logoGradient)" stroke-width="1.5" fill="none" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="nav-title">
+            <span class="nav-title-main">Текст → Голос</span>
+            <span class="nav-title-sub">Веб-сервіс озвучування текстів</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Озвучити текст</a>
+          <a href="cases.html">Сценарії використання</a>
+        </nav>
+      </header>
+
+      <main class="content-page">
+        <h2>Міні-документація API</h2>
+        <p>
+          Веб-додаток надає простий HTTP-інтерфейс для інтеграції зовнішніх клієнтів.
+          Це корисно, якщо потрібно викликати озвучування з іншого сервісу, бота або
+          мобільного застосунку.
+        </p>
+
+        <h3>Ендпоінт</h3>
+        <p>
+          <code>POST /api/synthesize</code>
+        </p>
+
+        <h3>Тіло запиту (JSON)</h3>
+        <pre><code>{
+  "text": "Рядок тексту для озвучування",
+  "gender": "FEMALE" | "MALE",
+  "languageCode": "en-US" | "ru-RU" | "uk-UA",
+  "speed": 1.0   // 0.5 — 2.0
+}</code></pre>
+
+        <h3>Відповідь</h3>
+        <ul>
+          <li>
+            <strong>200 OK</strong> — тіло відповіді містить двійкові дані mp3.
+            <br />
+            Заголовки:
+            <code>Content-Type: audio/mpeg</code>,
+            <code>Content-Disposition: attachment; filename="tts-output.mp3"</code>
+          </li>
+          <li>
+            <strong>4xx</strong> — помилка валідації (порожній текст, надто довгий
+            текст тощо). Тіло: <code>{"error": "опис помилки"}</code>.
+          </li>
+          <li>
+            <strong>5xx</strong> — внутрішня помилка або проблема з Google Cloud
+            Text-to-Speech.
+          </li>
+        </ul>
+
+        <h3>Приклад запиту з curl</h3>
+        <pre><code>curl -X POST http://localhost:3000/api/synthesize \
+  -H "Content-Type: application/json" \
+  --output voice.mp3 \
+  -d '{
+    "text": "Привіт, це тест озвучування.",
+    "gender": "FEMALE",
+    "languageCode": "uk-UA",
+    "speed": 1.0
+  }'</code></pre>
+
+        <p>
+          Таким чином, веб-інтерфейс, який ви бачите в браузері, та зовнішні клієнти
+          використовують <strong>один і той самий бекенд-ендпоінт</strong>.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>
+
+

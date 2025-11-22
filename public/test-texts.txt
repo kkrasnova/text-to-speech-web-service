@@ -1,0 +1,26 @@
+ПРИКЛАДИ ТЕКСТІВ ДЛЯ ТЕСТУВАННЯ ОЗВУЧУВАННЯ
+=============================================
+
+🇺🇦 УКРАЇНСЬКА (uk-UA)
+-----------------------
+Привіт! Це тестовий текст для перевірки якості озвучування українською мовою. 
+Сервіс працює відмінно і створює природний голос за допомогою технологій 
+Google Cloud Text-to-Speech. Ви можете слухати тексти замість читання, 
+що дуже зручно для студентів, викладачів та всіх, хто хоче ефективно 
+використовувати свій час.
+
+🇷🇺 РУССКИЙ (ru-RU)
+-------------------
+Привет! Это тестовый текст для проверки качества озвучки на русском языке. 
+Сервис работает отлично и создает естественный голос с помощью технологий 
+Google Cloud Text-to-Speech. Вы можете слушать тексты вместо чтения, что 
+очень удобно для студентов, преподавателей и всех, кто хочет эффективно 
+использовать свое время.
+
+🇺🇸 ENGLISH (US) - en-US
+--------------------------
+Hello! This is a test text to check the quality of English voice synthesis. 
+The service works excellently and creates natural-sounding speech using 
+Google Cloud Text-to-Speech technology. You can listen to texts instead of 
+reading them, which is very convenient for students, teachers, and anyone 
+who wants to use their time efficiently.

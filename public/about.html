@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Про проєкт — Текст → Голос</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="nav">
+        <div class="nav-left">
+          <div class="nav-logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                  <stop offset="50%" style="stop-color:#6366f1;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <rect x="16" y="8" width="8" height="12" rx="4" fill="url(#logoGradient)" opacity="0.9"/>
+              <rect x="18" y="20" width="4" height="6" fill="url(#logoGradient)" opacity="0.9"/>
+              <path d="M8 18 Q10 16, 12 18 T16 18" stroke="url(#logoGradient)" stroke-width="2" fill="none" opacity="0.7"/>
+              <path d="M24 18 Q26 16, 28 18 T32 18" stroke="url(#logoGradient)" stroke-width="2" fill="none" opacity="0.7"/>
+              <path d="M6 20 Q8 18, 10 20 T14 20" stroke="url(#logoGradient)" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <path d="M26 20 Q28 18, 30 20 T34 20" stroke="url(#logoGradient)" stroke-width="1.5" fill="none" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="nav-title">
+            <span class="nav-title-main">Текст → Голос</span>
+            <span class="nav-title-sub">Веб-сервіс озвучування текстів</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Озвучити текст</a>
+          <a href="cases.html">Сценарії використання</a>
+        </nav>
+      </header>
+
+      <main class="content-page">
+        <h2>Про проєкт</h2>
+        <p>
+          Цей проєкт створено як навчальний <strong>веб-сервіс озвучування текстів</strong>
+          у межах курсу з хмарних обчислень. Головна ідея — показати, як за допомогою
+          готового хмарного API можна швидко побудувати корисний сервіс.
+        </p>
+
+        <h3>Технології</h3>
+        <ul>
+          <li><strong>Frontend</strong>: HTML5, CSS3, нативний JavaScript.</li>
+          <li><strong>Backend</strong>: Node.js, Express.</li>
+          <li><strong>Хмара</strong>: Google Cloud Text-to-Speech API.</li>
+        </ul>
+
+        <h3>Мета роботи</h3>
+        <ul>
+          <li>Продемонструвати інтеграцію з Google Cloud через service account key.</li>
+          <li>
+            Реалізувати повний шлях: від введення тексту у браузері до отримання
+            готового mp3.
+          </li>
+          <li>
+            Оформити результат у вигляді <strong>многосторінкового демо-сайту</strong> з
+            описом сценаріїв використання, архітектури та API.
+          </li>
+        </ul>
+
+        <h3>Де використовувати на захисті</h3>
+        <ul>
+          <li>Головна сторінка — живе демо сервісу.</li>
+          <li>
+            «Сценарії використання» — мотивація, навіщо та кому корисний цей сервіс.
+          </li>
+          <li>«Як це працює» — технічна частина та архітектура.</li>
+          <li>«API» — демонстрація, що сервіс можна підключити з інших систем.</li>
+        </ul>
+
+        <p>
+          Таким чином, сайт виглядає як <strong>реальний продукт</strong>, а не просто
+          форма з однією кнопкою, і водночас чітко демонструє використання хмарних
+          обчислень у навчальному проєкті.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>
+
+
